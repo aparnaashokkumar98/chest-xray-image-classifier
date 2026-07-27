@@ -8,6 +8,10 @@ explainability** — the model doesn't just say what it thinks, it shows where i
 > See [`models/model_card.json`](#model-card) (generated after training) for documented
 > limitations.
 
+## Project Screenshot
+
+![Project Screenshot](Screenshot.png)
+
 ## Why this project
 
 Built to demonstrate an end-to-end applied ML workflow: data preprocessing → transfer learning
