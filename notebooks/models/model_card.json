@@ -1,0 +1,35 @@
+{
+  "model_name": "densenet121_chestxray",
+  "architecture": "DenseNet121 (ImageNet-pretrained, fine-tuned)",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "input_size": 224,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.907051282051282,
+    "roc_auc": 0.9725619110234495,
+    "f1_pneumonia": 0.9301204819277108,
+    "sensitivity_pneumonia": 0.9897435897435898,
+    "specificity_normal": 0.7692307692307693
+  },
+  "dataset": "Kaggle Chest X-Ray Images (Pneumonia) - Kermany et al.",
+  "intended_use": "Educational / portfolio demonstration of a medical image classification pipeline. NOT validated for clinical use.",
+  "limitations": [
+    "Trained on a single-source pediatric dataset; may not generalize across scanners, hospitals, age groups, or patient populations.",
+    "No external/multi-site validation performed.",
+    "Class balance was corrected via sampling; real-world prevalence differs from training distribution, which affects predictive value in deployment."
+  ]
+}

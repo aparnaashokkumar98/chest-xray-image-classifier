@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chest X-Ray Pneumonia Classifier — Demo</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chest X-Ray Pneumonia Classifier</h1>
+      <p class="subtitle">DenseNet121 transfer learning · Grad-CAM explainability · portfolio demo</p>
+    </header>
+
+    <div class="banner">
+      ⚠️ Educational/portfolio project only. Not a medical device. Not for clinical use.
+    </div>
+
+    <div class="card">
+      <div id="dropzone" class="dropzone">
+        <p><strong>Drag &amp; drop</strong> a chest X-ray image here, or click to choose a file</p>
+        <p class="hint">JPEG or PNG, up to 10MB</p>
+        <input type="file" id="fileInput" accept="image/png, image/jpeg" hidden />
+      </div>
+      <div id="fileName" class="file-name"></div>
+      <button id="predictBtn" disabled>Run Prediction</button>
+    </div>
+
+    <div id="result" class="result hidden">
+      <div class="card">
+        <h2 id="predictionHeadline"></h2>
+        <div class="prob-bars" id="probBars"></div>
+      </div>
+
+      <div class="images-row">
+        <div class="image-card">
+          <h3>Uploaded Image</h3>
+          <img id="originalImg" alt="Uploaded X-ray" />
+        </div>
+        <div class="image-card">
+          <h3>Grad-CAM: Where the model looked</h3>
+          <img id="gradcamImg" alt="Grad-CAM overlay" />
+        </div>
+      </div>
+    </div>
+
+    <div id="errorBox" class="error hidden"></div>
+    <div id="loading" class="loading hidden">Running inference…</div>
+
+    <footer>
+      <p>Model card & training notebook available in the repo.</p>
+    </footer>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

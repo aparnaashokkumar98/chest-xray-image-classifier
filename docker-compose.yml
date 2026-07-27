@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    image: chest-xray-classifier:latest
+    container_name: chest-xray-classifier
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount trained weights from the host so the image itself stays small and
+      # the model can be updated/retrained without rebuilding the container.
+      - ./models:/srv/models:ro
+    environment:
+      - MODEL_PATH=models/densenet121_chestxray.pth
+    restart: unless-stopped

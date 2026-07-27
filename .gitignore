@@ -1,0 +1,25 @@
+# Data & trained weights -- too large for git, and weights are reproducible from the notebook
+data/
+models/*.pth
+models/training_history.json
+!models/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Env
+.env
